@@ -1,3 +1,4 @@
+from sys import exit
 import pygame
 import asteroid
 import asteroidfield
@@ -33,6 +34,11 @@ def main():
             if event.type == pygame.QUIT:
                 return
         updatable.update(dt)
+        for thing in asteroids:
+            if thing.collision(user):
+                if not constants.CHEAT:
+                    print("Game Over!")
+                    exit()
         screen.fill(BLACK)
         for thing in drawable:
             thing.draw(screen)
