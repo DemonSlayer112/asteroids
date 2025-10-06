@@ -44,7 +44,10 @@ def main():
                     exit()
             for beam in shots:
                 if thing.collision(beam):
-                    thing.kill()
+                    if constants.CHEAT:
+                        thing.kill()
+                    else:
+                        thing.split()
                     beam.kill()
         screen.fill(BLACK)
         for thing in drawable:
