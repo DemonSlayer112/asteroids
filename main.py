@@ -3,6 +3,7 @@ import pygame
 import asteroid
 import asteroidfield
 import player
+import shot
 import constants
 
 def main():
@@ -21,9 +22,11 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     player.Player.containers = (updatable, drawable)
     asteroid.Asteroid.containers = (asteroids, updatable, drawable)
     asteroidfield.AsteroidField.containers = (updatable)
+    shot.Shot.containers = (shots, updatable, drawable)
 
     user = player.Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)
     asteroid_spawner = asteroidfield.AsteroidField()
@@ -39,6 +42,10 @@ def main():
                 if not constants.CHEAT:
                     print("Game Over!")
                     exit()
+            for beam in shots:
+                if thing.collision(beam):
+                    thing.kill()
+                    beam.kill()
         screen.fill(BLACK)
         for thing in drawable:
             thing.draw(screen)
