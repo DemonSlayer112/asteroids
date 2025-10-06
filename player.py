@@ -42,3 +42,4 @@ class Player(circleshape.CircleShape):
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * constants.PLAYER_SPEED * dt
+        # print(f"    Player moved to {(self.position.x, self.position.y)}")
